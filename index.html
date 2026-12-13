@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voxa — Text to Speech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    if (localStorage.getItem("voxa-theme") !== "light") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Voxa home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>Voxa</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" type="button" data-view="studio">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z" />
+          </svg>
+          <span>Studio</span>
+        </button>
+        <button class="nav-item" type="button" data-view="history">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M13 3a9 9 0 1 0 8.95 10h-2.02A7 7 0 1 1 17 6.5l-3 3H22V2l-3.2 3.2A8.96 8.96 0 0 0 13 3Zm-1 5v5l4 2.5 1-1.65-3-1.85V8h-2Z" />
+          </svg>
+          <span>History</span>
+        </button>
+        <button class="nav-item" type="button" data-view="voices">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21H8v2h8v-2h-3v-3.08A7 7 0 0 0 19 11h-2Z" />
+          </svg>
+          <span>Voices</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item" type="button" data-view="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M19.43 12.98c.04-.32.07-.65.07-.98s-.03-.66-.08-.98l2.11-1.65a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.3 7.3 0 0 0-1.69-.98L14.5 2.42A.49.49 0 0 0 14 2h-4a.49.49 0 0 0-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1a.49.49 0 0 0-.61.22l-2 3.46a.49.49 0 0 0 .12.64l2.11 1.65c-.04.32-.08.66-.08.98s.03.66.08.98l-2.11 1.65a.5.5 0 0 0-.12.64l2 3.46c.12.22.37.31.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.04.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.58 1.69-.98l2.49 1c.24.09.49 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.65ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5Z" />
+          </svg>
+          <span>Settings</span>
+        </button>
+        <div class="user-card">
+          <div class="avatar">AM</div>
+          <div class="user-meta">
+            <strong>Alex Morgan</strong>
+            <span>Personal workspace</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">AI VOICE STUDIO</p>
+          <h1>Text to Speech</h1>
+        </div>
+        <button class="theme-button" id="themeButton" type="button" aria-label="Toggle theme">
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z" />
+          </svg>
+        </button>
+      </header>
+
+      <section class="studio-grid">
+        <div class="editor-card">
+          <div class="card-heading">
+            <div>
+              <span class="step">01</span>
+              <h2>Enter your text</h2>
+            </div>
+            <button class="clear-button" id="clearButton" type="button">Clear</button>
+          </div>
+
+          <div class="text-area-wrap">
+            <textarea id="textInput" maxlength="500000"
+              placeholder="Type or paste up to 500,000 characters here…">Technology is most powerful when it brings people closer together. With the right words and a natural voice, any idea can become an experience.</textarea>
+            <div class="reading-view" id="readingView" aria-live="polite" hidden></div>
+            <div class="text-meta">
+              <span id="charCount">143 / 500,000</span>
+              <span id="readTime">~10 sec</span>
+            </div>
+          </div>
+
+          <div class="player-card">
+            <button class="play-main" id="playButton" type="button" aria-label="Play">
+              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7Z" />
+              </svg>
+              <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 5h4v14H6Zm8 0h4v14h-4Z" />
+              </svg>
+            </button>
+            <div class="progress-wrap">
+              <div class="progress-labels">
+                <span id="elapsedTime">0:00</span>
+                <span id="durationTime">0:12</span>
+              </div>
+              <input id="progressSlider" class="progress-slider" type="range" min="0" max="100" value="0"
+                aria-label="Playback progress" />
+            </div>
+            <button class="stop-button" id="stopButton" type="button" aria-label="Stop">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6h12v12H6Z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <aside class="settings-card">
+          <div class="card-heading">
+            <div>
+              <span class="step">02</span>
+              <h2>Voice settings</h2>
+            </div>
+          </div>
+
+          <label class="field-label" for="languageSelect">Language</label>
+          <div class="select-wrap">
+            <select id="languageSelect">
+              <option value="en-US">English (United States)</option>
+              <option value="en-GB">English (United Kingdom)</option>
+              <option value="hi-IN">Hindi (India)</option>
+              <option value="fr-FR">French (France)</option>
+              <option value="de-DE">German (Germany)</option>
+              <option value="es-ES">Spanish (Spain)</option>
+              <option value="ja-JP">Japanese (Japan)</option>
+              <option value="zh-CN">Chinese (Mandarin)</option>
+              <option value="ar-SA">Arabic (Saudi Arabia)</option>
+            </select>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m7 10 5 5 5-5H7Z" />
+            </svg>
+          </div>
+
+          <label class="field-label" for="voiceSelect">Voice</label>
+          <div class="select-wrap">
+            <select id="voiceSelect">
+              <option value="">Loading voices…</option>
+            </select>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m7 10 5 5 5-5H7Z" />
+            </svg>
+          </div>
+          <p class="voice-hint">Natural or enhanced system voices may sound smoother when available.</p>
+
+          <div class="range-group">
+            <div class="range-heading">
+              <label for="speedRange">Speed</label>
+              <output id="speedOutput">1.0×</output>
+            </div>
+            <input id="speedRange" type="range" min="0.5" max="5" value="1" step="0.1" />
+          </div>
+
+          <div class="range-group">
+            <div class="range-heading">
+              <label for="pitchRange">Pitch</label>
+              <output id="pitchOutput">1.0</output>
+            </div>
+            <input id="pitchRange" type="range" min="0.5" max="2" value="1" step="0.1" />
+          </div>
+
+          <button class="generate-button" id="generateButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5v14l11-7Z" />
+            </svg>
+            <span>Generate speech</span>
+          </button>
+        </aside>
+      </section>
+
+      <section class="history-section" id="historySection" hidden>
+        <div class="card-heading">
+          <div>
+            <span class="step">RECENT</span>
+            <h2>Audio history</h2>
+          </div>
+        </div>
+        <div class="history-empty" id="historyEmpty">
+          <p>No generated audio yet.</p>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+
+</html>
